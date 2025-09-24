@@ -2,6 +2,13 @@ import re
 
 
 def number_to_words(num_str):
+    '''This function conversation the number to words. Uses the extract_number function.
+    Invalid numbers will give 'number invalid' messages.
+    
+    Input: string with number in it
+    Output: string (word version of the number with the right ands and commas)
+    '''
+
     number = extract_number(num_str)
 
     # use the other function to pick up invalid numbers
@@ -62,6 +69,13 @@ def number_to_words(num_str):
 
 
 def extract_number(text):
+    '''Function used to extract numbers from text.
+        Spaces between digits will be removed.
+        Numbers/digits with commas between them will be 'invalid'.
+    
+    Input: text string
+    Output: an integer or a 'number invalid' string.
+    '''
     
     # removes spaces between digits
     # this will change the '23 456,9' to '23456,9'
@@ -86,6 +100,8 @@ def extract_number(text):
     return match
 
 def test_add():
+    '''This function can be repurposed into an existing testing framework'''
+
     assert extract_number("The database has 66723107008 records.") == 66723107008
     assert extract_number("We processed 9121 records.") == 9121
     assert extract_number("The pump is 536 deep underground.") == 536
@@ -93,7 +109,7 @@ def test_add():
     assert extract_number("Variables reported as having a missing type #65678.") == 'number invalid'
     assert extract_number("I received 23 456,9 KGs.") == 'number invalid'
 
-    # assert number_to_words("The database has 66723107008 records.") == 'sixty-six billion, seven hundred and twenty-three million, one hundred and seven thousand and eight'
+    assert number_to_words("The database has 66723107008 records.") == 'sixty-six billion, seven hundred and twenty-three million, one hundred and seven thousand and eight'
     assert number_to_words("We processed 9121 records.") == 'nine thousand, one hundred and twenty-one'
     assert number_to_words("The pump is 536 deep underground.") == 'five hundred and thirty-six'
     assert number_to_words("Interactive and printable 10022 ZIP code") == 'ten thousand and twenty-two'
@@ -105,9 +121,10 @@ def test_add():
 # print(number_to_words("The database has 66723107008 records."))
 # print(number_to_words("The database has 66723107008 records."))
 
-test_add()
+# to run the tests 
+# test_add()
 
 with open("input.txt", "r") as file:
     for line in file:
-        print(line)
-        print(number_to_words(line))
+        print(line, number_to_words(line))
+        print("\n")
